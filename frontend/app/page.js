@@ -27,6 +27,23 @@ const parseTextToData = (text) =>
     .map((entry) => entry.trim());
 
 const stringifyJson = (value) => JSON.stringify(value, null, 2);
+const DEFAULT_API_BASE_URL = "http://localhost:3001";
+
+const normalizeApiBaseUrl = (rawValue) => {
+  if (typeof rawValue !== "string") {
+    return DEFAULT_API_BASE_URL;
+  }
+
+  const trimmed = rawValue.trim();
+  if (!trimmed) {
+    return DEFAULT_API_BASE_URL;
+  }
+
+  const withoutTrailingSlash = trimmed.replace(/\/+$/, "");
+  const normalized = withoutTrailingSlash.replace(/\/bfhl$/i, "");
+
+  return normalized || DEFAULT_API_BASE_URL;
+};
 
 export default function HomePage() {
   const [rawInput, setRawInput] = useState(SAMPLE_DATA);
@@ -35,7 +52,7 @@ export default function HomePage() {
   const [result, setResult] = useState(null);
 
   const apiBaseUrl = useMemo(
-    () => process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://localhost:3001",
+    () => normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_BASE_URL),
     []
   );
 
