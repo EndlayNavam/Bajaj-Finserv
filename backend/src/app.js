@@ -13,6 +13,19 @@ export const createApp = () => {
   );
   app.use(express.json({ limit: "1mb" }));
 
+  app.get("/", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(200).json({
+      status: "ok",
+      service: "bfhl-backend",
+      endpoints: {
+        health: "/health",
+        render_cron: "/health/render-cron",
+        bfhl: "POST /bfhl"
+      }
+    });
+  });
+
   app.get(["/health", "/health/render-cron"], (_req, res) => {
     res.set("Cache-Control", "no-store");
     res.status(200).json({

@@ -4,6 +4,22 @@ import request from "supertest";
 import { createApp } from "../src/app.js";
 
 describe("GET /health endpoints", () => {
+  it("returns service metadata for /", async () => {
+    const app = createApp();
+    const response = await request(app).get("/");
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.body, {
+      status: "ok",
+      service: "bfhl-backend",
+      endpoints: {
+        health: "/health",
+        render_cron: "/health/render-cron",
+        bfhl: "POST /bfhl"
+      }
+    });
+  });
+
   it("returns healthy status for /health", async () => {
     const app = createApp();
     const response = await request(app).get("/health");
