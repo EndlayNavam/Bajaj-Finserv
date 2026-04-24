@@ -1,0 +1,39 @@
+import cors from "cors";
+import express from "express";
+import bfhlRoute from "./routes/bfhlRoute.js";
+
+export const createApp = () => {
+  const app = express();
+
+  app.use(
+    cors({
+      origin: true,
+      methods: ["POST", "OPTIONS"]
+    })
+  );
+  app.use(express.json({ limit: "1mb" }));
+
+  app.get("/health", (_req, res) => {
+    res.status(200).json({ status: "ok" });
+  });
+
+  app.use("/bfhl", bfhlRoute);
+
+  app.use((err, _req, res, _next) => {
+    const message =
+      err instanceof Error && err.message ? err.message : "Unexpected server error.";
+    const statusCode =
+      typeof err?.statusCode === "number" && err.statusCode >= 400 && err.statusCode < 600
+        ? err.statusCode
+        : typeof err?.status === "number" && err.status >= 400 && err.status < 600
+        ? err.status
+        : 500;
+
+    res.status(statusCode).json({
+      error: message
+    });
+  });
+
+  return app;
+};
+
