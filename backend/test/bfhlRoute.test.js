@@ -3,6 +3,30 @@ import assert from "node:assert/strict";
 import request from "supertest";
 import { createApp } from "../src/app.js";
 
+describe("GET /health endpoints", () => {
+  it("returns healthy status for /health", async () => {
+    const app = createApp();
+    const response = await request(app).get("/health");
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.body, {
+      status: "ok",
+      service: "bfhl-backend"
+    });
+  });
+
+  it("returns healthy status for render cron endpoint", async () => {
+    const app = createApp();
+    const response = await request(app).get("/health/render-cron");
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.body, {
+      status: "ok",
+      service: "bfhl-backend"
+    });
+  });
+});
+
 describe("POST /bfhl", () => {
   it("handles the full challenge sample input and returns the expected payload shape", async () => {
     process.env.BFHL_USER_ID = "johndoe_17091999";

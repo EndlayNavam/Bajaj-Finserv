@@ -8,13 +8,17 @@ export const createApp = () => {
   app.use(
     cors({
       origin: true,
-      methods: ["POST", "OPTIONS"]
+      methods: ["GET", "POST", "OPTIONS"]
     })
   );
   app.use(express.json({ limit: "1mb" }));
 
-  app.get("/health", (_req, res) => {
-    res.status(200).json({ status: "ok" });
+  app.get(["/health", "/health/render-cron"], (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(200).json({
+      status: "ok",
+      service: "bfhl-backend"
+    });
   });
 
   app.use("/bfhl", bfhlRoute);

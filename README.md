@@ -205,6 +205,7 @@ Runs at: `http://localhost:3000`
 ## 8. Quality and operations
 
 - Health endpoint: `GET /health`
+- Render cron health endpoint: `GET /health/render-cron`
 - CORS enabled for API consumption
 - Stateless service model suitable for horizontal scaling
 - Clear error payloads for client-side reliability
@@ -214,6 +215,10 @@ Runs at: `http://localhost:3000`
 - Deploy backend and frontend independently (recommended for scale and reliability)
 - Set backend env vars: `BFHL_USER_ID`, `BFHL_EMAIL_ID`, `BFHL_COLLEGE_ROLL_NUMBER`
 - Set frontend env var: `NEXT_PUBLIC_API_BASE_URL`
+- For Render Cron Jobs, set ping URL to:
+  - `<your-backend-base-url>/health/render-cron`
+  - Method: `GET`
+  - Expected HTTP status: `200`
 
 ## 10. Submission artifacts
 
